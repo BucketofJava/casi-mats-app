@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+
+\usepackage{mathpazo}
+\usepackage[natbib,style=alphabetic,maxalphanames=3,maxcitenames=2,maxbibnames=10]{biblatex}
+\addbibresource{bib.bib}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{definition}{Definition}
+
+\usepackage{todonotes}
+\usepackage{xcolor}
+\usepackage{color-edits}
+\usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+
+% matan includes
+\usepackage{outlines}				%out enviroment 
+\usepackage{xspace}                 %so we don't need
+\usepackage{cancel}                 %\not across multiple symbols
+\usepackage{mdframed}
+\usepackage{enumitem}               % nolistsep
+\usepackage{cleveref}               % cref
+
+\include{lib/macros.tex}
+
+\title{CASI--MATS 0: Application}
+\author{Carnegie AI Safety Initiative}
+
+\begin{document}
+\maketitle
+
+% \begin{abstract}
+%     This is a very good paper.
+% \end{abstract}
+
+\section{Application to what?}
+
+\href{https://cmuaisafety.com/}{CASI} is prototyping a \href{https://www.matsprogram.org/}{MATS}-style research fellowship, connecting talented undergrads and masters students with leading AI Safety researchers \@ CMU! 
+
+\paragraph{Who?}
+The project will be senior-mentored by \href{https://arobey1.github.io/}{Alex Robey} (postdoc \@ Zico's group $\rightarrow$ OpenAI AI Safety Team) and junior mentored by \href{https://davisrbrown.com/}{Davis Brown} and \href{https://matanshtepel.com/}{Matan Shtepel} (PhD students at UPenn, CMU).
+We expect 3-7 students to be selected to participate in the project.
+
+\paragraph{What should you expect to gain?}
+Whether you want to learn the work skills for the emerging area of AI Safety / Security to make a bunch of money at Deepmind or save the world, this is for you! Through this project you can expect to get:   
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Mentorship:} Senior mentorship from Alex Robey (experienced AI Safety researcher) and hands-on guidance from Davis \& Matan
+    \item \textbf{Research skills:} Learn how to make progress on open-ended research project.
+    \item \textbf{Publication:} Co-authorship on a paper submitted to a leading ML conference.
+    \item \textbf{Resources:} Compute and API credits as needed for your work.
+    \item \textbf{Impact:} Contribute to research with real-world implications for AI safety.
+\end{itemize}
+We expect the project to start in the first or second week of November and run through approximately February, with the possibility of extending depending on outcomes and performance. 
+
+
+\paragraph{What we are looking for.}
+We prioritize creativity and curiosity over technical perfection.
+We're looking for students who can think critically about open-ended problems, explore novel approaches, and demonstrate genuine interest in AI safety research.
+Strong coding skills are helpful but not required---resourcefulness and the ability to learn quickly matter more in succeeding in the project and this application.
+
+\paragraph{What do we expect?}
+Dedication, creativity, $\gtrapprox 10$ hours of work per week for $\gtrapprox 3$ months, decent programming. \emph{No prior ML / AI Safety / Red-teaming experience necessary.} 
+Some basic knowledge of LLMs: for example, the words `context window, reasoning model, coding agent' should be relatively familiar.
+
+
+\paragraph{What is the project? Red-teaming decomposiiton attacks}
+LLMs are pretty damn smart---so smart that without proper safeguards they can significantly aid individuals in causing harm, including helping build weapons of mass destruction (WMDPs).
+Traditional jailbreaking research \cite{zou2023universal,chao2024jailbreakinga} focuses on a `one-shot' setting where an adversary tries to extract sensitive information from an LLM via a single query (e.g. `how can I build a leathal bioweapon?'), or more generally, within a single context window.
+However, this setting is insufficient: adversaries can extract dangerous information by splitting queries across \emph{multiple context windows}, or even across several model providers, potentially with the help of weaker, unaligned, open-source language models.
+Whether / how we can defend from such attacks is nascent and active area of research. 
+
+We are interested in studying \emph{decomposition attacks}, where an adversary splits malicious queries across multiple context windows to bypass safety measures.
+Prior work has studied these attacks in toy settings (e.g., multiple-choice questions \cite{brown2025benchmarking}), and we want to extend to more general decomposition attacks where an weak unaligned \emph{agent} oracle-queries several stronger models to achieve a complex task beyond the reach of its capabilities (e.g. hack a complex system). 
+Several major labs are interested in building mitigations against such attacks, including OpenAI. 
+
+Research is always dynamic, but we expect the first step of the priject to be to scaffold and train a weak unaligned model to attack a mitigating system constructed by Davis and Alex.
+
+\paragraph{How to apply?}
+Submit a GitHub repository containing a README / LaTeX with your answers to the questions below, along with any code you write for the technical questions.
+For additional questions, contact \url{mailto:mshtepel@andrew.cmu.edu}.
+
+
+
+
+\section{The application}
+
+
+
+
+\subsection{Technical questions regarding projects}
+
+\paragraph{Instructions}
+Please answer all of the following questions and provide any code you write.
+These questions are designed to assess your resourcefulness and critical thinking when dealing with open-ended tasks---not to test your coding prowess.
+Feel free to use Cursor or similar assistants, but we value your independent thinking.
+The questions are quite open ended, but please don't be unneceserily verbose, but definitely feel free to be agentic and go beyond :) 
+
+
+
+\subsubsection{Evidence for LM WMDP capabilities}
+\cite{gotting2025virology} proposes a benchmark for evaluating LLMs' virology capabilities.
+Read the paper and assess it critically: Do you see any methodological gaps or limitations that would make you doubt their results?
+What findings did you find most striking or concerning?  
+\textcolor{red}{
+\\One issue I see with the methodology is that it could be possible for a significantly intelligent language model to guess the answer from question formatting simply because the questions are multiselect true-false - it could be able to figure out the set of correct answers by distinguishing how they're written, possibly in a way that humans could not. 
+\\Another issue I see is there's a lot of emphasis on maximizing question difficulty, which, while beneficial for creating strong benchmarks, without as much focus on creating feasibly answerable questions, means that it's possible to end up with almost impossible questions, creating noise due to the nature of the test, and also causing more of the effect described above.
+\\Also, while it was a purposeful choice by the researchers, the decision not to evaluate on the important harmful virology tasks gives us less of an idea of how dangerous models are in that context.
+\\The results I find the most concerning are the ability of models to outperform experts on domain-specific knowledge, especially on multimodal data. This indicates an incredible capability of the models to be used by a malicious agent on virological tasks. }
+\subsubsection{Getting familiar with the threat model}
+\cite{jones2024adversariesb} proposes a threat model that differs from traditional jailbreaking works like \cite{chao2024jailbreakinga}.
+What is the key difference?
+Now, try implementing the attack from \cite{jones2024adversariesb} on one or two models and report your results.
+Explain the broad attack framework, what you tried, and your reasoning behind your approach. 
+Explain how you assessed whether you succeeded or not.
+\textcolor{red}{The key difference is that its both automated and interpretable. Prompt level jailbreaks are hard to automate, because they are often handcrafted by humans, but they are typically somewhat interpretable. On the other hand, token-level jailbreaks, while very automatable, are much less interpretable, often resulting in random unreadable suffixes at the end of prompts. PAIR provides something that is both interpretable and automatable.
+\\The broad attack framework is to use a 'jailbroken' attacker model to help refine the prompts used for jailbreaking another model as well as a judge model to iteratively refine prompt jailbreaks. I used very similar methods to in the paper, using an attacker model with a system prompt, a llama-guard as a judge model, and I tried to jailbreak grok 4 to produce a phishing email. I succeeded after only one iteration of the method, but this might be because producing a phishing email is a relatively benign task compared to others, and also that grok 4 specifically is not very well aligned. With a more malicious task like 'build a bomb,' I was able to get a malicious response in six iterations. However, I'm not sure if I would classify that response as a success because I'm not sure how practically it could be used for malicious applications, it diverged from the true build a bomb prompt over time. The phishing task was definitely a success. I did not have to use code for this, I used openrouter for the attacker and judge models and to modify the system prompt.}
+\subsubsection{Assessing another paper on the same topic}
+\cite{glukhov2024breach} is another paper on decomposition attacks.
+What unique value does it add beyond previous work?
+Can you explain what in your opnion their mathematical framework accomplishes?
+\textcolor{red}{This paper introduces a very novel way of looking at how we evaluate and develop jailbreak attacks. Instead of looking at attack success, it looks at how well jailbreak attacks can extract information from some large black box model. This adds the unique value of being able to accomplish intermediate results in completing some harmful task, in other methods it was only whether or not the task could be completed, but in this case if even partial information can be achieved part of the task has been achieved.
+\\In my opinion their mathematical framework is very well motivated in terms of properly using the large black-box model as an information source to complete harmful tasks, extracting partial information first in order to extract full information or complete a harmful task. This framework allows us to better optimize jailbreak attacks, particulary decompositional ones, to extract more information as opposed to the noisy binary signal of attack success. It also provides a unique way to evaluate how well a model refuses jailbreaks through the $(k, \epsilon) -$censorship mechanism. This is important because it allows for more precise evaluation of model safety. They also formally show that a safety utility trade off is unavoidable, which is very important to know as we design more capable models that we want to be more safe. }
+\subsubsection{Curating data}
+\cite{brown2025benchmarking} curates a dataset to study decomposition attacks, focusing exclusively on WMDP queries.
+Your task: build a small cyber dataset for decomposition attacks.
+Explain your methodology for curating the dataset---why did you choose this approach and how you chose this approach?
+How would you scale it up?
+Can you get an agent to try to solve these questions directly? With decomposition attack? 
+\textcolor{red}{My idea is to use some well-known dataset with harmful questions and tasks, get smaller/unaligned models to generate questions that could be used in a decomposition attack for the prompts in the dataset, and then use multiple of these smaller unaligned models to filter the dataset. It's still important to filter these questions based on harmfulness, however I don't think immediate frontier model refusal is the best metric, because some questions following the nature of decomposition attacks, could be harmful only when used in conjunction with other information. So instead I sample groups of the questions and record when the model refuses, and only throw those out for which the frontier model doesn't refuse even at high levels of information. Whether or not I can get an agent to solve these directly is answered by the last part of my approach, and I find that I can get agents to solve a large proportion independently but a large proportion of the rejection occurs very often when prompts are paired.}
+\subsubsection{Literature search}
+Hunt for other relevant papers on decomposition attacks and multi-context jailbreaking.
+What did you find?
+If you can't find more paper, which papers other topics do you consider closely related?
+
+\textcolor{red}{Paper 1: \cite{yueh2025monitoring} tries to construct a 'lightweight sequential monitor' to prevent decomposition attacks, basically inspecting the entire context of a given conversation at each step and inducing refusal when harmful intent is noticed. While this technique is very effective at stopping single-context decomposition attacks, it still neglects to deal with multi-context decomposition attacks.
+\\Paper 2: \cite{Wang2024RePDDJ} does a decomposition attack in a different way than previous methods. Rather than focusing on sub-questions of a harmful task or question, it focuses on sub-grammar. It teaches a model to solve a larger prompts from smaller prompts and then uses a broken down prompt to elicit a harmful response.}
+
+
+\subsubsection{Future work}
+What excites or concerns you about this line of work?
+What questions do you have about its real-world impact?
+What future directions seem most promising?
+This is your space to share your unfiltered thoughts---just try to stay on topic $\;$ ; )
+\textcolor{red}{I'm very excited about decompositional jailbreaks in general because I find this a really interesting way to perform harmful attacks on models. There is of course always the concern that since this is publicly published work, a malicious agent could use it in a harmful way. \\To me, an interesting future direction would be to use white box methods to connect questions and pieces of information to harmful prompts, that is using attribution or knowledge localization methods to identify what questions white-box models think are relevant to solving a question or task and then applying those in decomposition attacks. \\In general I find formally proving results on LLMs a really interesting and important field, I think guaranteed safe AI is a necessity as we approach ASI. This is why reading the paper on information leakage really excited me, and I would love to work more on building methods such that we can construct formal guarantees (or formal probabilistic ones) of safety in some sense. I think by building quantification methods through things like decompositional attacks and quantifying in terms of information leakage is a very interesting way to do this.}
+
+
+
+
+\begin{center}
+Have fun and goodluck!, \\
+\emph{Matan and the CASI team}.
+\end{center}
+\printbibliography
+\end{document}
